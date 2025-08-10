@@ -11,15 +11,44 @@ body{
     background-repeat: no-repeat;
     background-position: center;
 }
-li{
+.logo a{
+    color : white;
+    text-decoration: none;
+}
+.links li{
     list-style: none;
+    width: 70px;
+    text-align: center;
+    align-content: center;
+    height: 60px;
 }
 li a{
     text-decoration: none;
-    color:white
+    color:white;
+    position: relative;
+    width: 100%;
+    height: 100%;
 }
-a:hover{
+
+li a::after{
+    position: absolute  ;
+    content: "";
+    width:0px;
+    left:-2px;
+    top: 30px;
+    height:4px;
+    background: red;
+    transition:0.5s;
+}
+li a:hover:after{
+    width:115%;
+}
+li:hover{
     color:aqua;
+    background: rgba(128, 128, 128, 0.29);
+}
+.dropdown-menu li {
+    text-align: center;
 }
 .navbar .logo a{
     font-size: 1.5rem;
@@ -95,6 +124,149 @@ height:220px;
     padding: 4px 40px;
 }
 
+
+
+
+main{
+    margin-top: 150px;
+    width:100%;
+    height: 500px;
+    /* background: pink; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color:white
+}
+.container{
+    box-shadow: 10px 20px 50px rgb(23, 23, 23);
+    border-radius:24px;
+    background: rgba(1, 105, 150, 0.444);
+    height: 300px;
+    width:500px;
+    padding:16px;
+    display: flex;
+    flex-direction: column;
+    gap:16px;
+}
+.login{
+    width:100%;
+    /* background: pink; */
+    text-align: center;
+}
+input[type=text],input[type=password]{
+    padding:8px ;
+    width: 95%;
+    border-radius: 16px;
+    border:solid  rgb(255, 255, 255);
+    background: none;
+    backdrop-filter: blur(16px);
+    outline: none;
+}
+input::placeholder{
+    color:white
+}
+.fa-lock{
+    top: 275px;
+    color:white;
+    position: absolute;
+    right:539px;
+}
+.fa-user{
+    top:223px;
+    color:white;
+    position: absolute;
+    right:539px;
+}
+
+.checky{
+    display: flex;
+    justify-content: space-between;
+    padding:0px 38px 0px 10px;
+}
+.checky a{
+    color:rgb(192, 25, 25);
+    font-size: 13px;
+}
+.checkbox{
+    display: flex;
+    align-items: center;
+    gap:8px
+}
+main .button a{
+    margin-top: 16px;
+    /* width:100%; */
+    padding:8px 222px ;
+    border-radius:16px;
+    border:solid;
+    font-size: 16px;
+    font-weight: bold;
+    color :rgb(61, 0, 63);
+    text-decoration: none;
+    position:relative;
+    overflow: hidden;
+    transition: color 2s, box-shadow 2s;
+}
+main  .button a::before{
+    content: '';
+    position:absolute;
+    top: 0;
+    left:0px;
+    width: 0;
+    height: 100%;
+    border-radius: 13px;
+    background:aqua;
+    transition:2s;
+    z-index: -1;
+}
+main .button a:hover{
+        transition-delay:1s, 2s;
+    color:rgb(138, 0, 180);
+    box-shadow: 
+    4px 4px 10px aqua,
+    10px 10px 20px purple,
+    10px 10px 30px aqua,
+    10px 10px 50px purple
+    ;
+}
+main .button a:hover::before{
+    width: 90%;
+
+}
+.register{
+    display: flex;
+    margin-top:12px;
+    
+}
+.register a{
+    color :yellow;
+}
+
+@media(max-width:540px){
+    main .button a{
+        padding :8px 219px
+    }
+}
+@media(max-width:400px){
+    main .button a{
+        padding :8px 148.23px
+    }
+}
+@media(max-width:360px){
+    main .button a{
+        padding :8px 131.4px
+    }
+}
+
+@media(max-width:1300px){
+    .fa-lock,.fa-user{
+        right:415px;
+    }
+}
+@media(max-width:1270px){
+    .fa-lock,.fa-user{
+        display: none;
+    }
+}
 @media(max-width:888px){
     .navbar .links,.bu{
         display: none;
@@ -112,4 +284,3 @@ height:220px;
         width:unset
     }
 }
-
